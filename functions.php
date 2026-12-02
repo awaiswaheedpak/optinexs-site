@@ -166,3 +166,19 @@ add_filter(
 		return $block;
 	}
 );
+
+/**
+ * Pages must not be cached by browsers for a week (the host's .htaccess sets
+ * "ExpiresDefault 1 week", which also hits HTML). Ask browsers to revalidate
+ * HTML on each visit; static assets keep their long, version-busted caches.
+ */
+add_action(
+	'send_headers',
+	function () {
+		if ( is_admin() || headers_sent() ) {
+			return;
+		}
+		header_remove( 'Expires' );
+		header( 'Cache-Control: no-cache, must-revalidate, max-age=0', true );
+	}
+);
