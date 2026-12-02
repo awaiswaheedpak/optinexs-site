@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 460" role="img" aria-labelledby="t d">
+  <title id="t">Illustration of a managed IT dashboard</title>
+  <desc id="d">A stylised status panel showing Microsoft 365, email security, backups and devices, connected to a cloud and a security shield.</desc>
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16365F"/>
+      <stop offset="1" stop-color="#0E2A4D"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5BA0E6"/>
+      <stop offset="1" stop-color="#8CC0F2"/>
+    </linearGradient>
+    <filter id="s" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#020B18" flood-opacity=".45"/>
+    </filter>
+  </defs>
+  <g fill="none" stroke="#5BA0E6" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="4 6">
+    <path d="M410 92 C 470 120, 490 170, 470 214"/>
+    <path d="M118 340 C 70 330, 40 290, 52 246"/>
+  </g>
+  <!-- cloud -->
+  <g transform="translate(360 36)">
+    <path d="M30 70h92a30 30 0 0 0 4-59.7A40 40 0 0 0 51 18 26 26 0 0 0 30 70z" fill="#0E2A4D" stroke="url(#g2)" stroke-width="3"/>
+    <path d="M62 50l12-12 12 12M74 38v24" stroke="#BFDCF8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- main panel -->
+  <g filter="url(#s)">
+    <rect x="70" y="110" width="380" height="270" rx="18" fill="url(#g1)" stroke="#2A4F7C"/>
+  </g>
+  <rect x="70" y="110" width="380" height="44" rx="18" fill="#123259"/>
+  <rect x="70" y="136" width="380" height="18" fill="#123259"/>
+  <circle cx="96" cy="132" r="5" fill="#5BA0E6"/>
+  <circle cx="114" cy="132" r="5" fill="#2E5A8C"/>
+  <circle cx="132" cy="132" r="5" fill="#2E5A8C"/>
+  <rect x="300" y="125" width="128" height="14" rx="7" fill="#1C4170"/>
+  <g font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" fill="#E6F0FB">
+    <g transform="translate(96 180)">
+      <rect width="328" height="40" rx="10" fill="#163A66"/>
+      <text x="44" y="25">Microsoft 365</text>
+      <rect x="12" y="11" width="18" height="18" rx="4" fill="#5BA0E6"/>
+      <circle cx="304" cy="20" r="9" fill="#2FA36B"/><path d="M299.5 20.5l3 3 5.5-6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(96 228)">
+      <rect width="328" height="40" rx="10" fill="#163A66"/>
+      <text x="44" y="25">Email security</text>
+      <rect x="12" y="11" width="18" height="18" rx="4" fill="#8CC0F2"/>
+      <circle cx="304" cy="20" r="9" fill="#2FA36B"/><path d="M299.5 20.5l3 3 5.5-6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(96 276)">
+      <rect width="328" height="40" rx="10" fill="#163A66"/>
+      <text x="44" y="25">Backups</text>
+      <rect x="12" y="11" width="18" height="18" rx="4" fill="#5BA0E6"/>
+      <circle cx="304" cy="20" r="9" fill="#2FA36B"/><path d="M299.5 20.5l3 3 5.5-6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(96 324)">
+      <rect width="328" height="40" rx="10" fill="#163A66"/>
+      <text x="44" y="25">Devices and updates</text>
+      <rect x="12" y="11" width="18" height="18" rx="4" fill="#8CC0F2"/>
+      <rect x="250" y="15" width="64" height="10" rx="5" fill="#1C4170"/>
+      <rect x="250" y="15" width="46" height="10" rx="5" fill="#5BA0E6"/>
+    </g>
+  </g>
+  <!-- shield -->
+  <g transform="translate(14 236)" filter="url(#s)">
+    <path d="M52 4l44 17v31c0 27-19 49-44 56C27 101 8 79 8 52V21z" fill="#0E2A4D" stroke="url(#g2)" stroke-width="3"/>
+    <path d="M34 56l12 12 24-26" stroke="#BFDCF8" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- headset chip -->
+  <g transform="translate(408 300)" filter="url(#s)">
+    <rect width="122" height="64" rx="14" fill="#F5F8FC"/>
+    <path d="M22 38v-4a12 12 0 0 1 24 0v4" stroke="#1E5FAF" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <rect x="18" y="36" width="8" height="12" rx="3" fill="#1E5FAF"/><rect x="42" y="36" width="8" height="12" rx="3" fill="#1E5FAF"/>
+    <text x="60" y="30" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0B2545">Remote</text>
+    <text x="60" y="46" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#4A5872">support</text>
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+<!-- wp:template-part {"slug":"header","tagName":"header","className":"ox-site-header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"ox-main","layout":{"type":"constrained"}} -->
+<main class="wp-block-group ox-main"><!-- wp:group {"align":"full","className":"ox-hero ox-hero--compact","layout":{"type":"constrained","contentSize":"1200px"}} -->
+<div class="wp-block-group alignfull ox-hero ox-hero--compact"><!-- wp:shortcode -->
+[ox_breadcrumbs]
+<!-- /wp:shortcode -->
+
+<!-- wp:query-title {"type":"search"} /-->
+
+<!-- wp:search {"label":"Search the site","showLabel":false,"buttonText":"Search"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","className":"ox-section","layout":{"type":"constrained","contentSize":"1200px"}} -->
+<div class="wp-block-group alignfull ox-section"><!-- wp:query {"queryId":1,"query":{"perPage":12,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true},"align":"wide","className":"ox-post-grid"} -->
+<div class="wp-block-query alignwide ox-post-grid"><!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
+<!-- wp:group {"className":"ox-post-card","layout":{"type":"constrained"}} -->
+<div class="wp-block-group ox-post-card"><!-- wp:post-terms {"term":"category","className":"ox-post-card__cat"} /-->
+
+<!-- wp:post-title {"level":2,"isLink":true,"className":"ox-post-card__title"} /-->
+
+<!-- wp:post-excerpt {"excerptLength":26} /-->
+
+<!-- wp:post-date /--></div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous /-->
+
+<!-- wp:query-pagination-numbers /-->
+
+<!-- wp:query-pagination-next /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph -->
+<p>New guides are on the way. In the meantime, <a href="/contact-us/">ask us a question</a> and we will answer it directly.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></div>
+<!-- /wp:group -->
+
+<!-- wp:shortcode -->
+[ox_cta_band]
+<!-- /wp:shortcode --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer","className":"ox-site-footer"} /-->
+
