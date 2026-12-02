@@ -1,0 +1,84 @@
+<!-- ox:meta {"slug": "spf-dkim-dmarc-explained", "title": "SPF, DKIM and DMARC Explained for UK Small Businesses", "category": "Email security", "seo_title": "SPF, DKIM and DMARC Explained for UK Small Businesses | Optinexs", "description": "What SPF, DKIM and DMARC are, why they matter for deliverability and fraud prevention, and how to set them up safely without blocking your own email."} -->
+<!-- wp:paragraph {"className":"ox-lead"} -->
+<p class="ox-lead">If your emails land in clients' junk folders, or someone has sent fake invoices that appear to come from your domain, the cause is often missing or incorrect email authentication. Three DNS records, SPF, DKIM and DMARC, fix most of it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">SPF: who is allowed to send</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Sender Policy Framework (SPF) is a DNS record listing the services allowed to send email for your domain, such as Microsoft 365 plus your CRM or newsletter tool. Receiving servers check it to see whether a message came from an approved source.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A domain should have only one SPF record. Adding a second one, a common mistake, breaks SPF entirely.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">DKIM: proof the message was not altered</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>DomainKeys Identified Mail (DKIM) adds a digital signature to each message. The receiving server uses a public key published in your DNS to check the signature, which proves the message came from an authorised system and was not changed on the way.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">DMARC: what to do when checks fail</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>DMARC ties SPF and DKIM to the address people actually see in the "From" line, tells receiving servers what to do with email that fails (nothing, quarantine or reject), and sends you reports showing who is sending email using your domain.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why it matters now</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"ox-checklist"} -->
+<ul class="wp-block-list ox-checklist"><!-- wp:list-item -->
+<li>Major mailbox providers expect business senders to authenticate their email, and unauthenticated mail is more likely to be filtered.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Invoice and payment fraud often relies on spoofing a real company's domain. DMARC enforcement makes that much harder.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Clients, insurers and supplier questionnaires increasingly ask about email security.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Setting it up safely</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>List every service that sends email for your domain.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Create a single, correct SPF record that includes them all.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Turn on DKIM signing in Microsoft 365 and in each sending service.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Publish DMARC with a policy of "none" and collect reports for a few weeks.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Fix any legitimate senders that fail, then move to "quarantine" and finally "reject".</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Going straight to a strict DMARC policy without the monitoring stage is the quickest way to block your own invoices and newsletters. Take it in steps.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Our <a href="/email-migration-services/">email services</a> include a full SPF, DKIM and DMARC setup, with or without a migration.</p>
+<!-- /wp:paragraph -->
