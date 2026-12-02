@@ -163,6 +163,13 @@ add_filter(
 		if ( isset( $block['attrs']['layout']['contentSize'] ) && '1200px' === $block['attrs']['layout']['contentSize'] ) {
 			$block['attrs']['layout']['contentSize'] = '1680px';
 		}
+		// Grids were tuned for 1200px; scale their minimum column width by the same
+		// factor (1680 / 1200 = 1.4) so they keep their column counts (e.g. 3x3 services).
+		if ( isset( $block['attrs']['layout']['type'], $block['attrs']['layout']['minimumColumnWidth'] )
+			&& 'grid' === $block['attrs']['layout']['type']
+			&& preg_match( '/^([0-9.]+)rem$/', $block['attrs']['layout']['minimumColumnWidth'], $m ) ) {
+			$block['attrs']['layout']['minimumColumnWidth'] = ceil( (float) $m[1] * 1.4 ) . 'rem';
+		}
 		return $block;
 	}
 );
