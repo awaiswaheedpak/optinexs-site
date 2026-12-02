@@ -116,6 +116,22 @@ function optinexs_install_brand_assets() {
 }
 add_action( 'after_switch_theme', 'optinexs_install_brand_assets' );
 
+/*
+ * Fallback for hosts that activate the theme without firing after_switch_theme
+ * (e.g. panel or CLI activation): install the brand assets once, on the first request.
+ */
+add_action(
+	'init',
+	function () {
+		if ( get_option( 'optinexs_brand_assets_done' ) ) {
+			return;
+		}
+		update_option( 'optinexs_brand_assets_done', 1, false );
+		optinexs_install_brand_assets();
+	},
+	100
+);
+
 /**
  * Give the site logo descriptive alt text everywhere it is printed.
  */
