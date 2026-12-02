@@ -161,7 +161,7 @@ add_filter(
 	'render_block_data',
 	function ( $block ) {
 		if ( isset( $block['attrs']['layout']['contentSize'] ) && '1200px' === $block['attrs']['layout']['contentSize'] ) {
-			$block['attrs']['layout']['contentSize'] = '1440px';
+			$block['attrs']['layout']['contentSize'] = '1680px';
 		}
 		return $block;
 	}
