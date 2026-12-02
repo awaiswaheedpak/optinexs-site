@@ -152,3 +152,17 @@ add_filter(
 remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 remove_action( 'wp_print_styles', 'print_emoji_styles' );
 remove_action( 'wp_head', 'wp_generator' );
+
+/**
+ * Site-wide content width. Page content saved in the database uses 1200px constrained
+ * groups; widen them at render time so every page matches without re-importing content.
+ */
+add_filter(
+	'render_block_data',
+	function ( $block ) {
+		if ( isset( $block['attrs']['layout']['contentSize'] ) && '1200px' === $block['attrs']['layout']['contentSize'] ) {
+			$block['attrs']['layout']['contentSize'] = '1440px';
+		}
+		return $block;
+	}
+);

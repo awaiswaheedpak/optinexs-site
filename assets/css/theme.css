@@ -469,11 +469,11 @@ img, svg, video { max-width: 100%; height: auto; }
 .ox-nav .is-menu-open .wp-block-navigation-item,
 .ox-nav .is-menu-open .wp-block-navigation__submenu-container { align-items: flex-start !important; text-align: left; justify-content: flex-start !important; }
 .ox-nav .is-menu-open .wp-block-navigation-item__content { width: 100%; }
-/* Keep narrow hero text left-aligned inside the 1200px constrained container */
+/* Keep narrow hero text left-aligned inside the 1440px constrained container */
 .ox-hero > h1.wp-block-heading,
 .ox-hero > .ox-lead,
 .ox-hero > p:not(.ox-eyebrow) {
-	margin-left: max(0px, calc((100% - 1200px) / 2)) !important;
+	margin-left: max(0px, calc((100% - 1440px) / 2)) !important;
 	margin-right: auto !important;
 }
 .ox-hero > .ox-lead, .ox-hero > p:not(.ox-eyebrow) { max-width: 68ch; }
