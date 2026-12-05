@@ -13,7 +13,9 @@
  * Placeholders are hidden from visitors and shown only to logged-in
  * administrators, so nothing unfinished appears on the public site.
  *
- * Source notes: email and phone are taken from the existing optinexs.com
+ * Source notes: phone is taken from the existing optinexs.com contact page; the public
+ * email was changed to info@optinexs.co.uk at the owner's request (5 December 2026).
+ * Original note: email and phone were taken from the existing optinexs.com
  * contact page (December 2026). Everything else is a placeholder to confirm.
  *
  * @package OptinexsCore
@@ -34,7 +36,7 @@ return array(
 	'legal_updated'    => '[LEGAL_PAGES_LAST_UPDATED e.g. 1 January 2027]',
 
 	// Contact.
-	'email'            => 'info@optinexs.com',
+	'email'            => 'info@optinexs.co.uk',
 	'phone_display'    => '+44 7348 572076',
 	'phone_e164'       => '+447348572076',
 	'whatsapp_e164'    => '[WHATSAPP_NUMBER e.g. +447700900000]',
