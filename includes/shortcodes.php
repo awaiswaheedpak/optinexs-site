@@ -167,7 +167,7 @@ add_shortcode(
 add_shortcode(
 	'ox_legal_line',
 	function () {
-		$parts = array( '&copy; ' . esc_html( wp_date( 'Y' ) ) . ' ' . esc_html( ox_real( 'legal_name' ) ? ox_real( 'legal_name' ) : ox_setting( 'company_name' ) ) );
+		$parts = array( '&copy; ' . '2023' . ' ' . esc_html( ox_real( 'legal_name' ) ? ox_real( 'legal_name' ) : ox_setting( 'company_name' ) ) );
 		if ( ox_real( 'company_number' ) ) {
 			$parts[] = 'Registered in England and Wales, company number ' . esc_html( ox_real( 'company_number' ) );
 		} elseif ( current_user_can( 'manage_options' ) ) {
