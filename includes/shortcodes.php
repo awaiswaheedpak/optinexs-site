@@ -354,3 +354,29 @@ add_filter(
 	10,
 	2
 );
+
+/**
+ * [ox_tech_logos] Row of technology/vendor logos we support.
+ * Logos are the owners' trademarks; the caption makes clear they show supported
+ * technologies, not a partnership or certification.
+ */
+add_shortcode(
+	'ox_tech_logos',
+	function () {
+		$logos = array(
+			'watchguard' => array( 'WatchGuard', 236, 68 ),
+			'aws'        => array( 'Amazon Web Services (AWS)', 142, 85 ),
+			'microsoft'  => array( 'Microsoft', 186, 41 ),
+			'google'     => array( 'Google', 189, 62 ),
+			'draytek'    => array( 'DrayTek', 186, 45 ),
+			'cisco'      => array( 'Cisco', 170, 90 ),
+		);
+		$base = plugins_url( 'assets/images/tech/', OX_CORE_FILE );
+		$out  = '<ul class="ox-tech-logos" role="list">';
+		foreach ( $logos as $slug => $l ) {
+			$out .= '<li><img src="' . esc_url( $base . $slug . '.webp' ) . '" alt="' . esc_attr( $l[0] ) . '" width="' . (int) $l[1] . '" height="' . (int) $l[2] . '" loading="lazy" decoding="async"></li>';
+		}
+		$out .= '</ul>';
+		return $out;
+	}
+);
