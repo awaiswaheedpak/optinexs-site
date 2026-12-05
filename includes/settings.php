@@ -77,7 +77,7 @@ function ox_admin_placeholder( $key ) {
 	}
 	$v = ox_setting( $key );
 	$label = '' === $v ? '[' . strtoupper( $key ) . ']' : $v;
-	return '<span class="ox-ph" title="Placeholder: visible to administrators only. Set it in Settings > Optinexs or config.php." style="background:#FFF4CC;color:#5A4200;border:1px dashed #C9A227;border-radius:4px;padding:0 .35em;font-size:.85em;">' . esc_html( $label ) . '</span>';
+	return '<span class="ox-ph" title="Placeholder: visible to administrators only. Set it under Settings, then Optinexs (or in config.php)." style="background:#FFF4CC;color:#5A4200;border:1px dashed #C9A227;border-radius:4px;padding:0 .35em;font-size:.85em;">' . esc_html( $label ) . '</span>';
 }
 
 /**
