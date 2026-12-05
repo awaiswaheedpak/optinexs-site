@@ -370,11 +370,12 @@ add_shortcode(
 			'google'     => array( 'Google', 189, 62 ),
 			'draytek'    => array( 'DrayTek', 186, 45 ),
 			'cisco'      => array( 'Cisco', 170, 90 ),
+			'cyber-essentials-plus' => array( 'Cyber Essentials Plus', 167, 72 ),
 		);
 		$base = plugins_url( 'assets/images/tech/', OX_CORE_FILE );
 		$out  = '<ul class="ox-tech-logos" role="list">';
 		foreach ( $logos as $slug => $l ) {
-			$out .= '<li><img src="' . esc_url( $base . $slug . '.webp' ) . '" alt="' . esc_attr( $l[0] ) . '" width="' . (int) $l[1] . '" height="' . (int) $l[2] . '" loading="lazy" decoding="async"></li>';
+			$out .= '<li class="ox-tech-logos__' . esc_attr( $slug ) . '"><img src="' . esc_url( $base . $slug . '.webp' ) . '" alt="' . esc_attr( $l[0] ) . '" width="' . (int) $l[1] . '" height="' . (int) $l[2] . '" loading="lazy" decoding="async"></li>';
 		}
 		$out .= '</ul>';
 		return $out;
