@@ -494,3 +494,25 @@ img, svg, video { max-width: 100%; height: auto; }
 	.ox-nav .is-menu-open .wp-block-navigation__submenu-container { position: static !important; visibility: visible !important; opacity: 1 !important; height: auto !important; width: auto !important; }
 	.ox-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-dialog { width: 100%; }
 }
+
+/* ---------- Technologies we support (logo strip) ---------- */
+.ox-tech { background: var(--ox-navy-deep); color: #C9DDF3; padding-block: clamp(2.25rem, 4vw, 3.25rem) !important; border-top: 1px solid rgba(255,255,255,.06); }
+.ox-tech .ox-eyebrow { color: var(--ox-bright); margin-bottom: 1.5rem !important; }
+.ox-tech-logos { list-style: none; margin: 0 auto !important; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 1680px; border-left: 1px solid rgba(255,255,255,.1); }
+.ox-tech-logos li { display: flex; align-items: center; justify-content: center; min-height: 112px; padding: 1rem 1.25rem; border-right: 1px solid rgba(255,255,255,.1); margin: 0; }
+.ox-tech-logos img { display: block; max-width: 100%; height: auto; max-height: 64px; width: auto; opacity: .92; transition: opacity .2s ease, transform .2s ease; }
+.ox-tech-logos li:hover img { opacity: 1; transform: scale(1.04); }
+.ox-tech .ox-tech__note { font-size: .78rem; color: #8FA9C6; margin-top: 1.25rem !important; }
+@media (max-width: 1099px) {
+	.ox-tech-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); border-left: 0; }
+	.ox-tech-logos li { border-right: 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+	.ox-tech-logos li:nth-child(3n+1), .ox-tech-logos li:nth-child(3n+2) { border-right: 1px solid rgba(255,255,255,.1); }
+	.ox-tech-logos li:nth-last-child(-n+3) { border-bottom: 0; }
+}
+@media (max-width: 599px) {
+	.ox-tech-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.ox-tech-logos li { min-height: 88px; padding: .75rem; border-right: 0 !important; border-bottom: 1px solid rgba(255,255,255,.1) !important; }
+	.ox-tech-logos li:nth-child(odd) { border-right: 1px solid rgba(255,255,255,.1) !important; }
+	.ox-tech-logos li:nth-last-child(-n+2) { border-bottom: 0 !important; }
+	.ox-tech-logos img { max-height: 48px; }
+}
