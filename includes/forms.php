@@ -253,11 +253,9 @@ function ox_handle_enquiry() {
 	};
 
 	// Spam traps: honeypot, minimum fill time of 3 seconds and a rate limit.
-	// The nonce is enforced for logged-in users only: public pages may be served from a page cache,
-	// where a stored nonce would expire and block genuine visitors.
-	if ( is_user_logged_in() && ( ! isset( $_POST['ox_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['ox_nonce'] ) ), 'ox_enquiry' ) ) ) {
-		$back( 'error' );
-	}
+	// No nonce check: this is a public form that only creates a private enquiry, and a nonce
+	// rendered for a different session (e.g. a page opened before logging in) wrongly blocked
+	// genuine submissions from logged-in users.
 	if ( ! empty( $_POST['ox_website'] ) ) {
 		$back( 'sent' ); // Quietly ignore bots.
 	}
