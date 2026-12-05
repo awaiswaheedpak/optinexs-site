@@ -160,8 +160,7 @@ remove_action( 'wp_head', 'wp_generator' );
 add_filter(
 	'render_block_data',
 	function ( $block ) {
-		$is_footer = isset( $block['attrs']['className'] ) && false !== strpos( $block['attrs']['className'], 'ox-footer' );
-		if ( ! $is_footer && isset( $block['attrs']['layout']['contentSize'] ) && '1200px' === $block['attrs']['layout']['contentSize'] ) { // Footer keeps the compact 1200px layout.
+		if ( isset( $block['attrs']['layout']['contentSize'] ) && '1200px' === $block['attrs']['layout']['contentSize'] ) {
 			$block['attrs']['layout']['contentSize'] = '1680px';
 		}
 		// Grids were tuned for 1200px; scale their minimum column width by the same
