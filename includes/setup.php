@@ -230,3 +230,60 @@ function ox_render_setup_page() {
 	}
 	echo '</div>';
 }
+
+/**
+ * Pages added after launch. Each listed page is created once, only if it does not exist,
+ * with its SEO meta. Nothing else is touched (unlike the full installer above).
+ */
+function ox_add_new_pages() {
+	$new_pages = array( 'cyber-essentials-certification' );
+	$done      = (array) get_option( 'ox_added_pages', array() );
+	$changed   = false;
+	foreach ( $new_pages as $slug ) {
+		if ( in_array( $slug, $done, true ) ) {
+			continue;
+		}
+		if ( get_page_by_path( $slug, OBJECT, 'page' ) ) {
+			$done[]  = $slug;
+			$changed = true;
+			continue;
+		}
+		$item = ox_read_content_file( OX_CORE_DIR . 'content/pages/' . $slug . '.html' );
+		if ( ! $item ) {
+			continue;
+		}
+		$meta = $item['meta'];
+		$id   = wp_insert_post(
+			wp_slash(
+				array(
+					'post_type'    => 'page',
+					'post_status'  => 'publish',
+					'post_title'   => $meta['title'],
+					'post_name'    => $slug,
+					'post_content' => $item['content'],
+					'post_excerpt' => $meta['description'] ?? '',
+					'menu_order'   => (int) ( $meta['order'] ?? 0 ),
+				)
+			),
+			true
+		);
+		if ( is_wp_error( $id ) ) {
+			continue;
+		}
+		update_post_meta( $id, '_ox_seo_title', $meta['seo_title'] ?? '' );
+		update_post_meta( $id, '_ox_seo_description', $meta['description'] ?? '' );
+		if ( ! empty( $meta['service'] ) ) {
+			update_post_meta( $id, '_ox_service_name', $meta['service'] );
+			update_post_meta( $id, '_ox_section', 'services' );
+		}
+		if ( ! empty( $meta['crumb'] ) ) {
+			update_post_meta( $id, '_ox_crumb', $meta['crumb'] );
+		}
+		$done[]  = $slug;
+		$changed = true;
+	}
+	if ( $changed ) {
+		update_option( 'ox_added_pages', $done, false );
+	}
+}
+add_action( 'admin_init', 'ox_add_new_pages' );
