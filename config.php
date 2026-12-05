@@ -44,7 +44,7 @@ return array(
 	'booking_url'      => '',  // Optional: a Calendly/Microsoft Bookings link. Empty = use the contact form.
 
 	// Enquiry form.
-	'form_recipient'   => 'info@optinexs.com', // Where new enquiries are emailed.
+	'form_recipient'   => 'website@optinexs.co.uk', // Where new enquiries are emailed.
 	'form_cc'          => '',
 
 	// Social profiles (leave as placeholders until the profiles exist).
